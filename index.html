@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="style.css">
   <script src="email.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="cursor-reveal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -21,34 +20,15 @@
       <section class="hero" aria-labelledby="hero-title">
         <p class="micro hero-kicker">Portfolio fotografico</p>
         <h1 id="hero-title">Claudio<br>Meggiato</h1>
-        <div class="cursor-reveal" id="cursor-reveal" aria-hidden="true">
-          <img src="assets/profile.jpg" alt="" width="6000" height="4000">
-        </div>
         <div class="hero-bottom">
           <p class="hero-bio">Fotografia di eventi, musica dal vivo,<br>sport e ritratti.</p>
           <a class="cta" href="#portfolio">Esplora i lavori <span aria-hidden="true">↘</span></a>
         </div>
       </section>
 
-      <!-- Copertine originali dalla selezione Portfolio breve. -->
-      <nav id="portfolio" class="category-home" aria-label="Categorie fotografiche">
-        <a class="category-card" href="#concerti">
-          <img src="assets/thumb/mga006.webp" alt="" loading="lazy" decoding="async">
-          <div class="card-label"><span class="micro card-number">01 /</span><h2>Concerti</h2><span class="card-arrow" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="category-card" href="#sport">
-          <img src="assets/thumb/mga015.webp" alt="" loading="lazy" decoding="async">
-          <div class="card-label"><span class="micro card-number">02 /</span><h2>Sport</h2><span class="card-arrow" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="category-card" href="#ritratti">
-          <img src="assets/thumb/mga012.webp" alt="" loading="lazy" decoding="async">
-          <div class="card-label"><span class="micro card-number">03 /</span><h2>Ritratti</h2><span class="card-arrow" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="category-card" href="#eventi">
-          <img src="assets/thumb/mga022.webp" alt="" loading="lazy" decoding="async">
-          <div class="card-label"><span class="micro card-number">04 /</span><h2>Eventi</h2><span class="card-arrow" aria-hidden="true">↗</span></div>
-        </a>
-      </nav>
+      <section id="portfolio" class="portfolio" aria-label="Portfolio fotografico">
+        <div class="gallery" id="gallery"></div>
+      </section>
 
       <section class="about" aria-labelledby="about-title">
         <img class="about-photo" src="assets/chi-sono.webp" alt="Claudio Meggiato" width="1067" height="1600" loading="lazy" decoding="async">
@@ -63,11 +43,6 @@
 
     </div>
 
-    <!-- Le categorie funzionano con hash URL, anche aprendo il file localmente. -->
-    <section id="category-view" class="category-view" hidden aria-labelledby="category-title">
-      <div class="category-heading"><a href="#portfolio" class="back">← Portfolio</a><h1 id="category-title" tabindex="-1"></h1></div>
-      <div class="gallery" id="gallery"></div>
-    </section>
   </main>
   <footer class="site-footer" id="contatti">
     <span class="footer-copy">© 2026 Claudio Meggiato</span>

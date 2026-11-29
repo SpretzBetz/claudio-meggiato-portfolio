@@ -1,21 +1,14 @@
-const categories = { concerti: 'Concerti', storie: 'Ritratti', sport: 'Sport', eventi: 'Eventi' };
-
 // Copertine e gallerie usano le fotografie originali del portfolio.
 const descriptions=['Un artista al microfono, di profilo sul palco','Un cantante illuminato da luce blu','Il palco e il pubblico sotto un fascio di luce','Il pubblico di un concerto tra luci blu e rosse','Un artista si esibisce davanti al pubblico','Un cantante sul palco sotto luci blu','Un ritratto in silhouette davanti a una tenda azzurra','Un dettaglio di un tronco nel prato','Una figura in costume con una spada nel bosco','Un ritratto in costume tra gli alberi','Una figura incappucciata all’aperto','Una figura in costume seduta su un tetto','Due pugili e l’arbitro sul ring','Un incontro di pugilato, guantoni rossi e blu','Un pugile con i guantoni alzati','Un pugile in primo piano tra le corde','Un volto concentrato dietro le corde del ring','Due pugili sul ring in bianco e nero','Due pugili si affrontano sotto le luci del ring','Un pugile in bianco e nero','Un padre tiene in braccio un bambino','Una festa all’aperto con una nuvola di colore rosa','Un momento condiviso durante una festa in giardino','Un uomo con un bambino tra le braccia','Un abbraccio durante una festa all’aperto','Un gruppo di persone festeggia in giardino','Una donna dipinge all’aperto'];
 const landscapeIds = new Set([2,4,5,13,16,17,19,20,26,27]);
 const dimensions = [[799, 1200], [1200, 799], [799, 1200], [1200, 799], [1200, 799], [799, 1200], [799, 1200], [798, 1200], [798, 1200], [799, 1200], [798, 1200], [799, 1200], [1200, 799], [799, 1200], [799, 1200], [1200, 799], [1200, 798], [799, 1200], [1200, 798], [1200, 799], [799, 1200], [798, 1200], [799, 1200], [799, 1200], [798, 1200], [1200, 799], [1200, 799]];
 const photos=Array.from({length:27},(_,i)=>{
   const filename=`mga${String(i+1).padStart(3,'0')}.webp`;
-  return {width:dimensions[i][0],height:dimensions[i][1],id:i+1,src:`assets/thumb/${filename}`,full:`assets/full/${filename}`,category:i<6?'concerti':i<12?'storie':i<20?'sport':'eventi',orientation:landscapeIds.has(i+1)?'landscape':'portrait',alt:descriptions[i]};
+  return {width:dimensions[i][0],height:dimensions[i][1],id:i+1,src:`assets/thumb/${filename}`,full:`assets/full/${filename}`,orientation:landscapeIds.has(i+1)?'landscape':'portrait',alt:descriptions[i]};
 });
 
-// Ordine dedicato per categoria: composizione a colonne, con accoppiamenti mirati.
-const categoryOrder = {
-  concerti: [4,1,3,2,5,6],
-  sport: [19,20,14,15,16,13,18,17],
-  storie: [7,8,9,10,11,12],
-  eventi: [24,25,26,22,23,27]
-};
+// Alterna i soggetti per creare un unico percorso fotografico.
+const photoOrder = [4,19,7,24,1,15,9,22,3,13,10,26,2,20,8,23,5,14,11,25,6,16,12,27,18,21,17];
 const gallery = document.querySelector('#gallery');
 const dialog = document.querySelector('#lightbox');
 const viewer = document.querySelector('#viewer-image');
@@ -54,70 +47,12 @@ function createPhotoButton(photo, index) {
   });
   return button;
 }
-function render(category) {
-  visible = categoryOrder[category].map(id => photos[id - 1]);
+function render() {
+  visible = photoOrder.map(id => photos[id - 1]);
   visiblePhotos = visible;
-  gallery.replaceChildren();
-  gallery.classList.toggle('sport-layout', category === 'sport');
-  gallery.classList.toggle('event-layout', category === 'eventi');
-  if (category === 'sport') {
-    // Posizioni copiate dal riferimento: colonna sinistra, centrale, destra.
-    const columns = [[19,20,14], [15,16], [13,18,17]];
-    columns.forEach(ids => {
-      const column = document.createElement('div');
-      column.className = 'gallery-column';
-      column.append(...ids.map((id, index) => createPhotoButton(photos[id - 1], visible.indexOf(photos[id - 1]))));
-      gallery.append(column);
-    });
-  } else if (category === 'eventi') {
-    // La foto orizzontale MGA026 apre la colonna centrale.
-    const columns = [[24,25], [26,22], [23,27]];
-    columns.forEach(ids => {
-      const column = document.createElement('div');
-      column.className = 'gallery-column';
-      column.append(...ids.map((id, index) => createPhotoButton(photos[id - 1], visible.indexOf(photos[id - 1]))));
-      gallery.append(column);
-    });
-  } else {
-    gallery.append(...visible.map((photo, index) => createPhotoButton(photo, index)));
-  }
+  gallery.replaceChildren(...visible.map((photo, index) => createPhotoButton(photo, index)));
   visibleImages = [...gallery.querySelectorAll('.photo img')];
 }
-
-// Routing tramite hash: supporta link diretti, Indietro e apertura da file locale.
-function route(event) {
-  const key = location.hash.slice(1);
-  const category = key === 'ritratti' ? 'storie' : key;
-  const isCategory = Object.hasOwn(categories, category);
-  if (dialog.open) dialog.close();
-  document.querySelector('#home').hidden = isCategory;
-  document.querySelector('#category-view').hidden = !isCategory;
-  document.title = isCategory
-    ? `${categories[category]} — Claudio Meggiato`
-    : 'Claudio Meggiato — Fotografia';
-
-  if (isCategory) {
-    const title = document.querySelector('#category-title');
-    title.textContent = categories[category];
-    render(category);
-    const section = document.querySelector('#category-view');
-    section.classList.remove('entering');
-    void section.offsetWidth;
-    section.classList.add('entering');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    if (event) title.focus({ preventScroll: true });
-  } else {
-    gallery.replaceChildren();
-    // Aspetta che la home sia visibile prima di raggiungere l'ancora richiesta.
-    requestAnimationFrame(() => {
-      const target = ['portfolio', 'contatti', 'main'].includes(key)
-        ? document.getElementById(key) : null;
-      if (target) target.scrollIntoView({ block: 'start' });
-      else window.scrollTo({ top: 0, behavior: 'instant' });
-    });
-  }
-}
-window.addEventListener('hashchange', route);
 
 function showPhoto() {
   const photo = visible[current];
@@ -142,7 +77,7 @@ document.querySelector('#prev').addEventListener('click', () => step(-1));
 document.querySelector('#next').addEventListener('click', () => step(1));
 dialog.addEventListener('close', () => {
   document.body.classList.remove('viewing');
-  if (opener?.isConnected && !document.querySelector('#category-view').hidden) {
+  if (opener?.isConnected) {
     opener.focus({ preventScroll: true });
   }
 });
@@ -167,4 +102,4 @@ viewer.addEventListener('touchend', event => {
   touchStart = null;
 }, { passive: true });
 viewer.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
-route();
+render();
