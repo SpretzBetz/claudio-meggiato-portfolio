@@ -7,8 +7,12 @@ const photos=Array.from({length:27},(_,i)=>{
   return {width:dimensions[i][0],height:dimensions[i][1],id:i+1,src:`assets/thumb/${filename}`,full:`assets/full/${filename}`,orientation:landscapeIds.has(i+1)?'landscape':'portrait',alt:descriptions[i]};
 });
 
-// Alterna i soggetti per creare un unico percorso fotografico.
-const photoOrder = [4,19,7,24,1,15,9,22,3,13,10,26,2,20,8,23,5,14,11,25,6,16,12,27,18,21,17];
+// Mescola le fotografie a ogni caricamento mantenendo l'ordine nella lightbox.
+const shuffledPhotos = [...photos];
+for (let i = shuffledPhotos.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffledPhotos[i], shuffledPhotos[j]] = [shuffledPhotos[j], shuffledPhotos[i]];
+}
 const gallery = document.querySelector('#gallery');
 const dialog = document.querySelector('#lightbox');
 const viewer = document.querySelector('#viewer-image');
@@ -48,7 +52,7 @@ function createPhotoButton(photo, index) {
   return button;
 }
 function render() {
-  visible = photoOrder.map(id => photos[id - 1]);
+  visible = shuffledPhotos;
   visiblePhotos = visible;
   gallery.replaceChildren(...visible.map((photo, index) => createPhotoButton(photo, index)));
   visibleImages = [...gallery.querySelectorAll('.photo img')];
