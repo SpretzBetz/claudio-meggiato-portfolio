@@ -7,7 +7,7 @@
   <meta name="description" content="Claudio Meggiato. Fotografia di eventi, musica dal vivo, sport e ritratti.">
   <title>Claudio Meggiato — Fotografia</title>
   <!-- Montserrat locale per evitare dipendenze esterne. -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="email.js" defer></script>
   <script src="app.js?v=2" defer></script>
 </head>
@@ -22,7 +22,10 @@
         <h1 id="hero-title">Claudio<br>Meggiato</h1>
         <div class="hero-bottom">
           <p class="hero-bio">Fotografia di eventi, musica dal vivo,<br>sport e ritratti.</p>
-          <a class="cta" href="#portfolio">Esplora i lavori <span aria-hidden="true">↘</span></a>
+          <div class="hero-links">
+            <a class="cta" href="#portfolio">Esplora i lavori <span aria-hidden="true">↘</span></a>
+            <a class="cta cta-secondary" href="#chi-sono">Chi sono <span aria-hidden="true">↘</span></a>
+          </div>
         </div>
       </section>
 
@@ -30,7 +33,7 @@
         <div class="gallery" id="gallery"></div>
       </section>
 
-      <section class="about" aria-labelledby="about-title">
+      <section id="chi-sono" class="about" aria-labelledby="about-title">
         <img class="about-photo" src="assets/chi-sono.webp" alt="Claudio Meggiato" width="1067" height="1600" loading="lazy" decoding="async">
         <div class="about-content">
           <h2 id="about-title" class="about-kicker">Chi sono</h2>

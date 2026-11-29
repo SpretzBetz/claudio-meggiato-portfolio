@@ -28,7 +28,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 .hero h1{cursor:default}
 .hero-bottom{margin-top:0;padding-top:0;display:flex;width:100%;justify-content:space-between;align-items:flex-end;gap:24px}
 .hero-bio{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.hero-links{display:flex;align-items:center;gap:32px;white-space:nowrap}
 .cta{display:inline-flex;align-items:center;gap:35px;padding:12px 0;font-size:13px;white-space:nowrap}
+.hero-links .cta{color:var(--text)}
+.hero-links .cta-secondary{color:var(--muted);transition:color .3s ease}
+.hero-links .cta-secondary:hover,.hero-links .cta-secondary:focus-visible{color:var(--text)}
 .cta span{font-size:24px;transition:transform .3s var(--ease)}
 .cta:hover span{transform:translate(3px,3px)}
 .portfolio{padding:0 var(--gutter);scroll-margin-top:16px}
@@ -82,7 +86,8 @@ body.viewing{overflow:hidden}
   .hero-kicker{font-size:9px;margin-bottom:22px}
   .hero-bottom{align-items:flex-start;flex-direction:column;justify-content:flex-start;gap:20px}
   .hero-bio{font-size:13px;max-width:none}
-  .cta{font-size:12px;gap:25px}
+  .hero-links{gap:24px}
+  .cta{font-size:12px;gap:10px}
   .about{margin-top:64px;grid-template-columns:minmax(0,1fr);gap:28px}
   .about-photo{grid-column:1;max-height:380px}
   .about-content{grid-column:1}
