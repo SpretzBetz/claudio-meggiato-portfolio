@@ -7,7 +7,7 @@
   <meta name="description" content="Claudio Meggiato. Fotografia di eventi, musica dal vivo, sport e ritratti.">
   <title>Claudio Meggiato — Fotografia</title>
   <!-- Montserrat locale per evitare dipendenze esterne. -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="email.js" defer></script>
   <script src="app.js?v=2" defer></script>
 </head>
@@ -23,8 +23,8 @@
         <div class="hero-bottom">
           <p class="hero-bio">Fotografia di eventi, musica dal vivo,<br>sport e ritratti.</p>
           <div class="hero-links">
-            <a class="cta" href="#portfolio">Esplora i lavori <span aria-hidden="true">↘</span></a>
-            <a class="cta cta-secondary" href="#chi-sono">Chi sono <span aria-hidden="true">↘</span></a>
+            <a class="cta" href="#portfolio">Esplora i lavori <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M8 19h11V8"/></svg></a>
+            <a class="cta cta-secondary" href="#chi-sono">Chi sono <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M8 19h11V8"/></svg></a>
           </div>
         </div>
       </section>
@@ -33,8 +33,8 @@
         <div class="gallery" id="gallery"></div>
       </section>
 
-      <section id="chi-sono" class="about" aria-labelledby="about-title">
-        <img class="about-photo" src="assets/chi-sono.webp" alt="Claudio Meggiato" width="1067" height="1600" loading="lazy" decoding="async">
+      <section class="about" aria-labelledby="about-title">
+        <img id="chi-sono" class="about-photo" src="assets/chi-sono.webp" alt="Claudio Meggiato" width="1067" height="1600" loading="lazy" decoding="async">
         <div class="about-content">
           <h2 id="about-title" class="about-kicker">Chi sono</h2>
           <div class="about-copy">
@@ -56,9 +56,9 @@
   <!-- Dialog nativo: focus confinato nel visualizzatore ed Esc per chiudere. -->
   <dialog id="lightbox" aria-label="Visualizzatore fotografico">
     <button id="close" aria-label="Chiudi fotografia">×</button>
-    <button class="arrow prev" id="prev" aria-label="Fotografia precedente">←</button>
+    <button class="arrow prev" id="prev" aria-label="Fotografia precedente"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
     <img id="viewer-image" src="assets/thumb/mga001.webp" data-full="assets/full/mga001.webp" alt="" loading="lazy" decoding="async">
-    <button class="arrow next" id="next" aria-label="Fotografia successiva">→</button>
+    <button class="arrow next" id="next" aria-label="Fotografia successiva"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
     <span id="viewer-count" class="micro" aria-live="polite"></span>
   </dialog>
 </body>
