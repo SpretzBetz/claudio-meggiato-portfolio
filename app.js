@@ -6,6 +6,20 @@ const photos=Array.from({length:27},(_,i)=>{
   const filename=`mga${String(i+1).padStart(3,'0')}.webp`;
   return {width:dimensions[i][0],height:dimensions[i][1],id:i+1,src:`assets/thumb/${filename}`,full:`assets/full/${filename}`,orientation:landscapeIds.has(i+1)?'landscape':'portrait',alt:descriptions[i]};
 });
+const cansiglioPhotos = [
+  ['17', 800, 1200, 'Un ramo di conifera bagnato dalla pioggia'],
+  ['4', 1200, 800, 'Alberi nella nebbia nel bosco del Cansiglio'],
+  ['40', 800, 1200, 'Una ragnatela tra i rami nel bosco'],
+  ['44', 800, 1200, 'Foglie secche e ragnatela coperte di gocce'],
+  ['52', 800, 1200, 'Dettaglio di vegetazione autunnale'],
+  ['60', 1200, 800, 'Bosco autunnale e montagne avvolte dalla nebbia'],
+  ['65', 800, 1200, 'Alberi autunnali sulle montagne nella nebbia'],
+  ['7', 800, 1200, 'Chiome degli alberi viste dal basso verso il cielo']
+];
+photos.push(...cansiglioPhotos.map(([number, width, height, alt]) => {
+  const filename = `cansiglio-${number}.webp`;
+  return { width, height, src: `assets/thumb/${filename}`, full: `assets/full/${filename}`, alt };
+}));
 
 // Mescola le fotografie a ogni caricamento mantenendo l'ordine nella lightbox.
 const shuffledPhotos = [...photos];
