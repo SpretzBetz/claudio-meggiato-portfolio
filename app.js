@@ -1,3 +1,17 @@
+// I collegamenti interni scorrono alla sezione senza modificare l'indirizzo.
+document.querySelectorAll('.hero-links a[href="#portfolio"], .hero-links a[href="#chi-sono"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    if (location.hash === '#portfolio' || location.hash === '#chi-sono') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  });
+});
+
 // Copertine e gallerie usano le fotografie originali del portfolio.
 const descriptions=['Un artista al microfono, di profilo sul palco','Un cantante illuminato da luce blu','Il palco e il pubblico sotto un fascio di luce','Il pubblico di un concerto tra luci blu e rosse','Un artista si esibisce davanti al pubblico','Un cantante sul palco sotto luci blu','Un ritratto in silhouette davanti a una tenda azzurra','Un dettaglio di un tronco nel prato','Una figura in costume con una spada nel bosco','Un ritratto in costume tra gli alberi','Una figura incappucciata all’aperto','Una figura in costume seduta su un tetto','Due pugili e l’arbitro sul ring','Un incontro di pugilato, guantoni rossi e blu','Un pugile con i guantoni alzati','Un pugile in primo piano tra le corde','Un volto concentrato dietro le corde del ring','Due pugili sul ring in bianco e nero','Due pugili si affrontano sotto le luci del ring','Un pugile in bianco e nero','Un padre tiene in braccio un bambino','Una festa all’aperto con una nuvola di colore rosa','Un momento condiviso durante una festa in giardino','Un uomo con un bambino tra le braccia','Un abbraccio durante una festa all’aperto','Un gruppo di persone festeggia in giardino','Una donna dipinge all’aperto'];
 const landscapeIds = new Set([2,4,5,13,16,17,19,20,26,27]);
